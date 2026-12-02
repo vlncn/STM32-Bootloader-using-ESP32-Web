@@ -1,0 +1,21 @@
+About :
+Firmware is uploaded from local computer, downloaded to esp32 and send to STM32
+
+To Do :
+- Setting up a STM32 Bootloader
+- Firmware flashing is the main priority
+
+Features :
+- Having a failure setback (2 layer of application.)
+- Custom Memory location
+- Reset every variable before getting in to main
+- Initialize variable
+- CRC Check
+
+Driver : UART
+
+ESP32 Side :
+- Setting up a webpage to upload local bin files (1 files + html)
+
+STM32 Side :
+- Flash a program to print a message "Upload is successful" using UART wire (1 file) 
