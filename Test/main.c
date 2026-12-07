@@ -36,5 +36,4 @@ int main(void){
     *pGPIOCRH |= (0x02 << 20);
     // *pGPIOCODR ^= (0x01 << 13);
     *pGPIOC_BSSR = (0x01 << (16 + 13));
-    for(;;);
 }
