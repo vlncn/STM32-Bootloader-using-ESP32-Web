@@ -25,15 +25,24 @@ void Reset_Handler(void)
     while (1);
 }
 
+static void delay(volatile uint32_t count)
+{
+    while (count--);
+}
+
 int main(void){
     uint32_t volatile *pRCCGPIOC = (uint32_t*) (0x40021000 + 0x18);
     uint32_t volatile *pGPIOCRH = (uint32_t*) (0x40011000 + 0x04);
-    // uint32_t *pGPIOCODR = (uint32_t*) 0x40011000 + 0x0C;
-    uint32_t volatile *pGPIOC_BSSR = (uint32_t*) (0x40011000 + 0x10);
+    uint32_t volatile *pGPIOC_BSRR = (uint32_t*) (0x40011000 + 0x10);
     
     *pRCCGPIOC |= (0x01 << 4);
     *pGPIOCRH &= ~(0x0F << 20);
     *pGPIOCRH |= (0x02 << 20);
-    // *pGPIOCODR ^= (0x01 << 13);
-    *pGPIOC_BSSR = (0x01 << (16 + 13));
+
+    while (1) {
+        *pGPIOC_BSRR = (1 << (16 + 13));  // PC13 low: LED on
+        delay(1600000);
+        *pGPIOC_BSRR = (1 << 13);         // PC13 high: LED off
+        delay(1600000);
+    }
 }

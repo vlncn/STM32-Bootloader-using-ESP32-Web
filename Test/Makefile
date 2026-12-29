@@ -25,7 +25,7 @@ $(BUILD_DIR)/$(TARGET).bin: $(BUILD_DIR)/$(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
 
 flash: $(BUILD_DIR)/$(TARGET).bin
-	stm32flash -b 57600 -w $< -v -g 0x08000000 $(PORT)
+	stm32flash -b 57600 -m 8e1 -w $< -v -g 0x08000000 $(PORT)
 
 clean:
 	rm -rf $(BUILD_DIR)

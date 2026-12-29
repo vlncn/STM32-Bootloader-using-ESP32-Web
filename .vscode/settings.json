@@ -1,0 +1,5 @@
+{
+    "idf.currentSetup": "F:\\ESP-IDF\\v6.1.1\\esp-idf",
+    "cmake.sourceDirectory": "E:/Project/Flashing STM32 With ESP32/STM32-Bootloader-using-ESP32-Web/UART_Bridge",
+    "idf.port": "COM10"
+}
